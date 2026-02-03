@@ -56,6 +56,27 @@ cp -r "$SCRIPT_DIR/.claude/commands" "$TARGET/.claude/"
 echo "Copying settings.json..."
 cp "$SCRIPT_DIR/.claude/settings.json" "$TARGET/.claude/"
 
+# Copy AI documentation (helps AI understand the hooks system)
+echo "Copying AI documentation..."
+cp -r "$SCRIPT_DIR/ai_docs" "$TARGET/"
+
+# Copy CLAUDE.md (project-specific AI instructions)
+if [ -f "$SCRIPT_DIR/CLAUDE.md" ]; then
+    echo "Copying CLAUDE.md..."
+    cp "$SCRIPT_DIR/CLAUDE.md" "$TARGET/"
+fi
+
+# Copy specs directory (plan templates for /plan_w_team)
+if [ -d "$SCRIPT_DIR/specs" ]; then
+    echo "Copying specs directory..."
+    cp -r "$SCRIPT_DIR/specs" "$TARGET/"
+fi
+
+# Copy linter configs (referenced by validators)
+echo "Copying linter configs..."
+[ -f "$SCRIPT_DIR/ruff.toml" ] && cp "$SCRIPT_DIR/ruff.toml" "$TARGET/"
+[ -f "$SCRIPT_DIR/ty.toml" ] && cp "$SCRIPT_DIR/ty.toml" "$TARGET/"
+
 # Create logs directory
 echo "Creating .logs directory..."
 mkdir -p "$TARGET/.logs"
@@ -91,10 +112,19 @@ fi
 echo ""
 echo -e "${GREEN}✓ Installation complete!${NC}"
 echo ""
+echo "Installed:"
+echo "  • .claude/hooks/       - Hook scripts and validators"
+echo "  • .claude/agents/      - Team agents (builder, frontend, api, db, test)"
+echo "  • .claude/commands/    - Slash commands (/plan, /build, etc.)"
+echo "  • ai_docs/             - AI documentation (hooks, subagents, etc.)"
+echo "  • specs/               - Plan templates"
+echo "  • CLAUDE.md            - Project instructions for Claude"
+echo ""
 echo "Next steps:"
 echo "  1. cd $TARGET"
 echo "  2. cp .claude/hooks/.env.example .claude/hooks/.env"
 echo "  3. Edit .claude/hooks/.env with your API keys"
-echo "  4. Customize .claude/settings.json as needed"
+echo "  4. Edit CLAUDE.md with project-specific instructions"
+echo "  5. Customize .claude/settings.json as needed"
 echo ""
 echo "To update hooks later, re-run this script."
