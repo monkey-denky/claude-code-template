@@ -7,12 +7,20 @@ hooks:
   PostToolUse:
     - matcher: "Write|Edit"
       hooks:
+        # Python validators
         - type: command
           command: >-
             uv run $CLAUDE_PROJECT_DIR/.claude/hooks/validators/ruff_validator.py
         - type: command
           command: >-
             uv run $CLAUDE_PROJECT_DIR/.claude/hooks/validators/ty_validator.py
+        # TypeScript validators
+        - type: command
+          command: >-
+            uv run $CLAUDE_PROJECT_DIR/.claude/hooks/validators/tsc_validator.py
+        - type: command
+          command: >-
+            uv run $CLAUDE_PROJECT_DIR/.claude/hooks/validators/ultracite_validator.py
 ---
 
 # Builder
