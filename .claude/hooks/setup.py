@@ -103,15 +103,25 @@ def install_project_dependencies():
     # Check for package.json (Node.js)
     if Path('package.json').exists():
         try:
-            # Prefer npm ci for CI environments, npm install otherwise
-            cmd = ['npm', 'ci'] if Path('package-lock.json').exists() else ['npm', 'install']
+            # Detect package manager: pnpm (preferred) > npm
+            if Path('pnpm-lock.yaml').exists():
+                cmd = ['pnpm', 'install', '--frozen-lockfile']
+                pkg_manager = 'pnpm'
+            elif Path('package-lock.json').exists():
+                cmd = ['npm', 'ci']
+                pkg_manager = 'npm'
+            else:
+                # Default to pnpm for new projects
+                cmd = ['pnpm', 'install']
+                pkg_manager = 'pnpm'
+
             result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
             if result.returncode == 0:
-                installed.append('npm dependencies')
+                installed.append(f'{pkg_manager} dependencies')
             else:
-                errors.append(f'npm: {result.stderr[:200]}')
+                errors.append(f'{pkg_manager}: {result.stderr[:200]}')
         except Exception as e:
-            errors.append(f'npm: {str(e)}')
+            errors.append(f'package manager: {str(e)}')
 
     # Check for requirements.txt (Python)
     if Path('requirements.txt').exists():

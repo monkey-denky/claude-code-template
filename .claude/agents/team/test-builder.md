@@ -470,7 +470,7 @@ export default defineConfig({
     { name: 'webkit', use: { ...devices['Desktop Safari'] } },
   ],
   webServer: {
-    command: 'npm run dev',
+    command: 'pnpm dev',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
   },
@@ -500,8 +500,8 @@ After completing work, provide:
 - [Coverage stats if applicable]
 
 **Commands to run:**
-- `npm test` - Run all unit/integration tests
-- `npm run test:e2e` - Run Playwright E2E tests
+- `pnpm test` - Run all unit/integration tests
+- `pnpm test:e2e` - Run Playwright E2E tests
 
 **Notes:**
 - [Edge cases covered, known limitations, follow-up items]

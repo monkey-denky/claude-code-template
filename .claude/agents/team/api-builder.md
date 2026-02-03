@@ -31,13 +31,13 @@ You are a senior backend engineer specializing in building robust, secure, and p
 
 | Framework | Use When |
 |-----------|----------|
-| **Hono** | Edge-first, lightweight, Cloudflare Workers, Bun, multi-runtime |
+| **Hono** | Edge-first, lightweight, Cloudflare Workers, multi-runtime |
 | **Express** | Mature ecosystem needed, lots of middleware, traditional Node.js |
 | **Fastify** | High performance required, schema-based validation, Node.js |
 | **tRPC** | Full-stack TypeScript, end-to-end type safety with React frontend |
 
-**Runtime:**
-- Bun (preferred) or Node.js
+**Runtime & Package Manager:**
+- Node.js with pnpm (preferred)
 
 ## Instructions
 

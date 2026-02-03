@@ -6,6 +6,7 @@
       "Bash(find:*)",
       "Bash(mv:*)",
       "Bash(grep:*)",
+      "Bash(pnpm:*)",
       "Bash(npm:*)",
       "Bash(ls:*)",
       "Bash(cp:*)",

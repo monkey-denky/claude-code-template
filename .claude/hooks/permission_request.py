@@ -74,11 +74,13 @@ SAFE_BASH_COMMANDS = [
     r"^git\s+(status|log|diff|show|branch|tag)\b",
     r"^git\s+remote\s+-v\b",
     r"^npm\s+(list|ls|outdated|view)\b",
+    r"^pnpm\s+(list|ls|outdated|view)\b",
     r"^pip\s+(list|show|freeze)\b",
     r"^uv\s+(pip\s+list|tree)\b",
     r"^python\s+--version\b",
     r"^node\s+--version\b",
     r"^npm\s+--version\b",
+    r"^pnpm\s+--version\b",
 ]
 
 
