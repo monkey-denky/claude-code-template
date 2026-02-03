@@ -70,8 +70,8 @@ echo "Creating specs directory..."
 mkdir -p "$TARGET/specs"
 
 # Create logs directory
-echo "Creating .logs directory..."
-mkdir -p "$TARGET/.logs"
+echo "Creating logs directory..."
+mkdir -p "$TARGET/logs"
 
 # Create example .env file for customization
 if [ ! -f "$TARGET/.claude/hooks/.env" ]; then
@@ -93,11 +93,11 @@ EOF
     echo -e "${YELLOW}Note: Copy .claude/hooks/.env.example to .claude/hooks/.env and add your API keys${NC}"
 fi
 
-# Add .logs to .gitignore if it exists
+# Add logs to .gitignore if it exists
 if [ -f "$TARGET/.gitignore" ]; then
-    if ! grep -q "^\.logs" "$TARGET/.gitignore"; then
-        echo "Adding .logs to .gitignore..."
-        echo -e "\n# Claude Code hooks logs\n.logs/" >> "$TARGET/.gitignore"
+    if ! grep -q "^logs/" "$TARGET/.gitignore"; then
+        echo "Adding logs to .gitignore..."
+        echo -e "\n# Claude Code hooks logs\nlogs/" >> "$TARGET/.gitignore"
     fi
 fi
 
@@ -106,7 +106,7 @@ echo -e "${GREEN}✓ Installation complete!${NC}"
 echo ""
 echo "Installed:"
 echo "  • .claude/hooks/       - Hook scripts and validators"
-echo "  • .claude/agents/      - Team agents (builder, frontend, api, db, test)"
+echo "  • .claude/agents/      - Team agents (builder, test, validator)"
 echo "  • .claude/commands/    - Slash commands (/plan, /build, etc.)"
 echo "  • .claude/settings.json - Hooks and permissions configuration"
 echo "  • specs/               - Directory for implementation plans"
