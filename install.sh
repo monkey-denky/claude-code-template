@@ -41,11 +41,14 @@ fi
 echo "Creating .claude directory structure..."
 mkdir -p "$TARGET/.claude"
 
-# Copy shared components (hooks, utils, status_lines, output-styles)
-echo "Copying shared components..."
+# Copy hooks
+echo "Copying hooks..."
 cp -r "$SCRIPT_DIR/.claude/hooks" "$TARGET/.claude/"
-cp -r "$SCRIPT_DIR/.claude/status_lines" "$TARGET/.claude/"
-cp -r "$SCRIPT_DIR/.claude/output-styles" "$TARGET/.claude/"
+
+# Copy only the active status line (v6)
+echo "Copying status line..."
+mkdir -p "$TARGET/.claude/status_lines"
+cp "$SCRIPT_DIR/.claude/status_lines/status_line_v6.py" "$TARGET/.claude/status_lines/"
 
 # Copy agents and commands (user may customize these)
 echo "Copying agents and commands..."
@@ -56,21 +59,15 @@ cp -r "$SCRIPT_DIR/.claude/commands" "$TARGET/.claude/"
 echo "Copying settings.json..."
 cp "$SCRIPT_DIR/.claude/settings.json" "$TARGET/.claude/"
 
-# Copy AI documentation (helps AI understand the hooks system)
-echo "Copying AI documentation..."
-cp -r "$SCRIPT_DIR/ai_docs" "$TARGET/"
-
 # Copy CLAUDE.md (project-specific AI instructions)
 if [ -f "$SCRIPT_DIR/CLAUDE.md" ]; then
     echo "Copying CLAUDE.md..."
     cp "$SCRIPT_DIR/CLAUDE.md" "$TARGET/"
 fi
 
-# Copy specs directory (plan templates for /plan_w_team)
-if [ -d "$SCRIPT_DIR/specs" ]; then
-    echo "Copying specs directory..."
-    cp -r "$SCRIPT_DIR/specs" "$TARGET/"
-fi
+# Create empty specs directory for plans
+echo "Creating specs directory..."
+mkdir -p "$TARGET/specs"
 
 # Create logs directory
 echo "Creating .logs directory..."
@@ -111,8 +108,8 @@ echo "Installed:"
 echo "  • .claude/hooks/       - Hook scripts and validators"
 echo "  • .claude/agents/      - Team agents (builder, frontend, api, db, test)"
 echo "  • .claude/commands/    - Slash commands (/plan, /build, etc.)"
-echo "  • ai_docs/             - AI documentation (hooks, subagents, etc.)"
-echo "  • specs/               - Plan templates"
+echo "  • .claude/settings.json - Hooks and permissions configuration"
+echo "  • specs/               - Directory for implementation plans"
 echo "  • CLAUDE.md            - Project instructions for Claude"
 echo ""
 echo "Next steps:"
