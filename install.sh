@@ -72,11 +72,6 @@ if [ -d "$SCRIPT_DIR/specs" ]; then
     cp -r "$SCRIPT_DIR/specs" "$TARGET/"
 fi
 
-# Copy linter configs (referenced by validators)
-echo "Copying linter configs..."
-[ -f "$SCRIPT_DIR/ruff.toml" ] && cp "$SCRIPT_DIR/ruff.toml" "$TARGET/"
-[ -f "$SCRIPT_DIR/ty.toml" ] && cp "$SCRIPT_DIR/ty.toml" "$TARGET/"
-
 # Create logs directory
 echo "Creating .logs directory..."
 mkdir -p "$TARGET/.logs"
